@@ -42,7 +42,7 @@ const PLAYLIST = "";   // e.g. "https://open.spotify.com/playlist/XXXXXXXX"
   const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   document.querySelectorAll("ol[data-tracklist]").forEach(ol => {
     ol.innerHTML = TRACKS.map(([a, t], i) =>
-      `<li data-track="${i}" tabindex="0" role="button" aria-label="Play ${esc(t)} by ${esc(a)}"><em class="art" data-art="${i}" aria-hidden="true"></em><b>${esc(a)}</b><span>${esc(t)}</span><i aria-hidden="true">▶ PLAY</i></li>`).join("");
+      `<li data-track="${i}" tabindex="0" role="button" aria-label="Play ${esc(t)} by ${esc(a)}"><em class="art" data-art="${i}" aria-hidden="true"></em><b>${esc(a)}</b><span>${esc(t)}</span><i aria-hidden="true">▶</i></li>`).join("");
   });
 
   // the Music page shows each song's cover, looked up one at a time and kept for the visit
@@ -101,29 +101,21 @@ const PLAYLIST = "";   // e.g. "https://open.spotify.com/playlist/XXXXXXXX"
   const ICON = {
     play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5 8.5 5 2.5 8.5z"/></svg>',
     pause: '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="1.5" width="2.2" height="7"/><rect x="5.8" y="1.5" width="2.2" height="7"/></svg>',
-    next: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1.5 5 5 1 8.5zM5 1.5 9 5 5 8.5z"/></svg>',
-    prev: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M9 1.5 5 5 9 8.5zM5 1.5 1 5 5 8.5z"/></svg>',
-    stop: '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6"/></svg>',
-    list: '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="2" width="8" height="1.3"/><rect x="1" y="4.4" width="8" height="1.3"/><rect x="1" y="6.8" width="8" height="1.3"/></svg>'
+    next: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1.5 5 5 1 8.5zM5 1.5 9 5 5 8.5z"/></svg>'
   };
   btn.className = "sound"; btn.type = "button"; btn.innerHTML = '<span class="dot" aria-hidden="true">♪</span><span class="label">music</span>';
 
   const pop = document.createElement("div");
   pop.className = "tracks-pop"; pop.hidden = true; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "MAGGIE picks");
   pop.innerHTML = `<div class="tp-win">
-    <header class="tp-title"><span>♪ MAGGIE PICKS</span><button type="button" class="tp-x" aria-label="Close">x</button></header>
-    <div class="tp-tabs"><span class="on">TOP TRACKS</span><span>MAGGIE PICKS</span><span>NOVEMBER</span></div>
-    <p class="tp-count">Tracks (${TRACKS.length})</p>
-    <ol class="tp-list">${TRACKS.map((t, i) => `<li><button type="button" class="tp-row" data-track="${i}"><span class="tp-n">${i + 1}.</span><span>${t[0]}</span><span>${t[1]}</span></button></li>`).join("")}</ol>
-    <footer class="tp-foot"><a class="tp-pl" href="${PLAYLIST || "#"}" target="_blank" rel="noopener">GO TO PLAYLIST</a></footer>
+    <header class="tp-pills"><span>TOP TRACKS</span><span>NOVEMBER</span><span>MAGGIE PICKS</span><button type="button" class="tp-x" aria-label="Close">✕</button></header>
+    <ol class="tp-list">${TRACKS.map((t, i) => `<li><button type="button" class="tp-row" data-track="${i}"><span>${t[0]}</span><span>${t[1]}</span></button></li>`).join("")}</ol>
+    <footer class="tp-pills tp-foot"><a class="tp-pl" href="${PLAYLIST || "#"}" target="_blank" rel="noopener">GO TO PLAYLIST</a><span>MAGGIE PICKS</span></footer>
   </div>`;
 
   const bar = document.createElement("div");
   bar.className = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<div class="np-head"><span>♪ MAGGIE PICKS</span><button type="button" class="np-x" aria-label="Stop and close">x</button></div>
-    <div class="np-body"><span class="np-art" aria-hidden="true"></span><span class="np-t"></span><span class="np-lcd" aria-hidden="true">0:00 / 0:00</span></div>
-    <div class="np-prog" aria-hidden="true"><i></i></div>
-    <div class="np-keys"><button type="button" class="np-prev" aria-label="Previous song">${ICON.prev}</button><button type="button" class="np-pp" aria-label="Pause">${ICON.pause}</button><button type="button" class="np-stop" aria-label="Stop">${ICON.stop}</button><button type="button" class="np-next" aria-label="Next song">${ICON.next}</button><button type="button" class="np-list" aria-label="Open the track list">${ICON.list}</button></div>`;
+  bar.innerHTML = `<button type="button" class="np-pp" aria-label="Pause">${ICON.pause}</button><button type="button" class="np-next" aria-label="Next song">${ICON.next}</button><span class="np-t"></span>`;
 
   document.body.append(pop, bar, btn);
 
@@ -169,13 +161,13 @@ const PLAYLIST = "";   // e.g. "https://open.spotify.com/playlist/XXXXXXXX"
     enterShell();
     const [artist, title] = TRACKS[idx];
     const spot = `https://open.spotify.com/search/${encodeURIComponent(artist + " " + title)}`;
-    label(`<b>loading…</b><span>${title}</span>`); bar.querySelector('.np-art').style.backgroundImage = '';
+    label(`loading… ${title}`);
     const mine = idx;
     if (FILES[idx]) {
       try {
         audio.src = new URL("music/" + encodeURIComponent(FILES[idx]), BASE).href; await audio.play();
         setPP(true);
-        label(`<b>${title}</b><span>${artist} · <a href="${spot}" target="_blank" rel="noopener">Spotify</a></span>`); showArt(idx);
+        label(`<b>${title}</b> — ${artist} · <a href="${spot}" target="_blank" rel="noopener">Spotify</a>`);
         return;
       } catch (e) { if (mine !== idx) return; }   // file not here (e.g. the hosted site): use the preview
     }
@@ -184,28 +176,17 @@ const PLAYLIST = "";   // e.g. "https://open.spotify.com/playlist/XXXXXXXX"
         const d = await lookup(`${artist.split(",")[0]} ${title.split(" - ")[0].replace(/\(.*\)/, "")}`);
         const hit = (d.results || []).find(x => x.previewUrl);
         if (!hit) throw new Error("none");
-        cache[idx] = { src: hit.previewUrl, link: hit.trackViewUrl, art: hit.artworkUrl100 };
+        cache[idx] = { src: hit.previewUrl, link: hit.trackViewUrl };
       }
       audio.src = cache[idx].src; await audio.play();
       setPP(true);
-      label(`<b>${title}</b><span>${artist} · <a href="${cache[idx].link}" target="_blank" rel="noopener">Apple Music</a> · <a href="${spot}" target="_blank" rel="noopener">Spotify</a></span>`); showArt(idx);
+      label(`<b>${title}</b> — ${artist} · preview · <a href="${cache[idx].link}" target="_blank" rel="noopener">Apple Music</a> · <a href="${spot}" target="_blank" rel="noopener">Spotify</a>`);
     } catch (e) {
       setPP(false);
-      label(`<b>${title}</b><span>${artist} · no preview here · <a href="${spot}" target="_blank" rel="noopener">listen on Spotify</a></span>`);
+      label(`<b>${title}</b> — ${artist} · no preview here · <a href="${spot}" target="_blank" rel="noopener">listen on Spotify</a>`);
     }
   };
 
-  const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
-  const tick = () => {
-    bar.querySelector(".np-lcd").textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
-    bar.querySelector(".np-prog i").style.width = (audio.duration ? 100 * audio.currentTime / audio.duration : 0) + "%";
-  };
-  audio.addEventListener("timeupdate", tick); audio.addEventListener("loadedmetadata", tick);
-  const showArt = i => { let a = cache[i] && cache[i].art; if (!a) try { a = sessionStorage.getItem("maggie-art-" + i); } catch (e) {} bar.querySelector(".np-art").style.backgroundImage = a ? `url("${a}")` : ""; };
-  bar.querySelector(".np-prev").addEventListener("click", () => play(idx - 1));
-  bar.querySelector(".np-stop").addEventListener("click", () => { audio.pause(); audio.currentTime = 0; setPP(false); tick(); });
-  bar.querySelector(".np-list").addEventListener("click", e => { e.stopPropagation(); openPanel(); });
-  bar.querySelector(".np-x").addEventListener("click", () => { audio.pause(); setPP(false); bar.hidden = true; });
   audio.addEventListener("ended", () => play(idx + 1));
   bar.querySelector(".np-next").addEventListener("click", () => play(idx + 1));
   bar.querySelector(".np-pp").addEventListener("click", () => {
