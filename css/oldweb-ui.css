@@ -14,3 +14,12 @@ a.more,.more,a.sub-btn,.info .draft{all:unset;box-sizing:border-box;display:inli
 .more::before,.more::after,.sub-btn::before,.sub-btn::after{content:none!important;display:none!important}
 .more:hover,a.sub-btn:hover{background:#000!important;color:#fff!important}
 .more:focus-visible{outline:2px solid #3300ff;outline-offset:2px}
+
+/* feature pages: the same boxed gray navigation as the rest of the site, centred above the page's own layout */
+body[data-feature]>.nav{width:min(600px,100%)!important;max-width:none!important;margin:14px auto 14px!important;background:#e8e8e8!important;box-sizing:border-box;border:1px solid #000!important;padding:14px 22px 10px!important;position:relative;z-index:5}
+body[data-feature]>.nav .nav-row:first-child{border-bottom:0!important}
+/* in every boxed navigation the top row stays on one line: the date and weather shorten instead of pushing the size button down */
+.nav .nav-row:first-child{flex-wrap:nowrap!important;align-items:center}
+.nav .nav-row:first-child .clock{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right}
+.nav .nav-row:first-child .size-ctl{flex:none}
+.nav .nav-row:first-child{column-gap:14px!important}.nav .nav-row:first-child .clock{font-size:13px}
