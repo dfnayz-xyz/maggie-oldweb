@@ -31,3 +31,9 @@ body.home{background:#e8e8e8}
 .ow-end a{color:#000;font-weight:bold}
 @media(max-width:700px){#contents,.daily-box{zoom:.55}.ow-in,.ow-h{margin-left:0;padding-left:16px;padding-right:16px}.ow-tb{width:calc(100% - 32px);margin:6px 16px 24px}#contents>article{width:96%!important;margin-left:2%!important}}
 .sheet{overflow:clip}
+
+/* no entry page; the top bar slides away while scrolling down, back on scroll up */
+.splash{display:none!important}
+.sc-tool{position:relative;z-index:5;transition:transform .3s ease}
+.sc-tool.up{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){.sc-tool{transition:none}}
