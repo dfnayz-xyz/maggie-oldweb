@@ -42,6 +42,11 @@ const CATS = [
       ${CATS.map(([k, label]) => `<a href="${k === "music" ? root + "music.html" : root + "index.html#" + k}" data-cat="${k}">${label}</a>`).join("")}
     </div>`;
   (document.querySelector(".nav-slot") || body).prepend(nav);
+  // feature pages: the menu sits inside the feature's first page, right above its own header
+  if (body.dataset.feature) {
+    const box = document.querySelector("main .page, main .window, main .reel");
+    if (box) { box.prepend(nav); nav.classList.add("nav-in"); }
+  }
 
   // ---- tones: each yellow button or tag gets its own colour/style on every visit ----
   // flat = tags (plain colours only); full = buttons and circles (adds chrome, bevel, dashed, rings)

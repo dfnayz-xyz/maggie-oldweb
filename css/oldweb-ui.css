@@ -15,11 +15,20 @@ a.more,.more,a.sub-btn,.info .draft{all:unset;box-sizing:border-box;display:inli
 .more:hover,a.sub-btn:hover{background:#000!important;color:#fff!important}
 .more:focus-visible{outline:2px solid #3300ff;outline-offset:2px}
 
-/* feature pages: the same boxed gray navigation as the rest of the site, centred above the page's own layout */
-body[data-feature]>.nav{width:min(600px,100%)!important;max-width:none!important;margin:14px auto 14px!important;background:#e8e8e8!important;box-sizing:border-box;border:1px solid #000!important;padding:14px 22px 10px!important;position:relative;z-index:5}
-body[data-feature]>.nav .nav-row:first-child{border-bottom:0!important}
+/* feature pages: the boxed gray navigation sits inside the feature's first page, above its header */
+.nav.nav-in{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;margin:0 0 22px!important;background:#e8e8e8!important;box-sizing:border-box;border:1px solid #000!important;padding:12px 18px 8px!important;z-index:5;font-family:var(--serif);font-size:16px;line-height:1.3;text-align:left;color:#000;grid-column:1/-1}
+.nav.nav-in .nav-row:first-child{border-bottom:0!important}
 /* in every boxed navigation the top row stays on one line: the date and weather shorten instead of pushing the size button down */
 .nav .nav-row:first-child{flex-wrap:nowrap!important;align-items:center}
 .nav .nav-row:first-child .clock{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right}
 .nav .nav-row:first-child .size-ctl{flex:none}
 .nav .nav-row:first-child{column-gap:14px!important}.nav .nav-row:first-child .clock{font-size:13px}
+
+/* the ♪ MUSIC button and the content-size button are the same size */
+.sound,.size-ctl,.sc-sz{box-sizing:border-box!important;width:104px!important;height:34px!important;min-width:0!important}
+.sound{justify-content:flex-start;padding:0 10px 0 4px!important;font-size:13px!important}
+.sound .dot{width:24px!important;height:24px!important}
+.size-ctl,.sc-sz{border:1px solid #000;border-radius:999px;background:#fff;padding:0 4px 0 12px!important;margin-left:0!important}
+.size-ctl select,.sc-sz select{font-size:13px!important;width:100%}
+.size-ctl i,.sc-sz i{width:24px!important;height:24px!important;right:4px!important}
+.nav.nav-in .nav-logo,.nav.nav-in .clock{color:#000!important}
