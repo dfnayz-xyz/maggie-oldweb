@@ -25,3 +25,4 @@ main.owp .ow-ih,main.owp .ow-ih *{font-family:"Times New Roman",Times,serif!impo
 main.owp .ow-ih a{font-weight:bold}
 body[data-page="about"] .nav-slot{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;position:static!important}
 .about-page main.box.owp{margin-top:0!important}
+main.owp .ow-end a,.ow .ow-end a{color:inherit;font-weight:bold;text-decoration:underline}
