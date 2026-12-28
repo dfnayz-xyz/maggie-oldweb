@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/oldweb-ui.css">
 <style>
   body { background: repeating-radial-gradient(ellipse 70% 50% at 50% 50%, #000 0 16px, #fff 16px 30px) fixed; }
   .back { min-height: calc(100svh - var(--bar-h)); display: grid; place-items: center; padding: 50px 16px 70px; }
@@ -17,21 +18,47 @@
     box-shadow: inset 0 2px 1px rgba(255,255,255,.6), inset 0 -3px 4px rgba(255,255,255,.18), 0 0 0 3px #fff, 0 0 0 4px #000, 10px 12px 12px rgba(0,0,0,.5); }
   .blob p { margin: 0; }
   .blob .h { margin-bottom: 4px; }
+
+  /* old-web layout: the spiral stays behind; one narrow white column on top, the pill blobs staggered like listings */
+  body > .nav{width:min(600px,100%);margin:0 auto;background:#e8e8e8;box-sizing:border-box;border:1px solid #000;border-bottom:0;position:relative;z-index:2}
+  main.ow{width:min(600px,100%);margin:0 auto 60px;background:#fff;border:1px solid #000;box-sizing:border-box;position:relative;z-index:2;font-family:var(--serif)}
+  .ow .back{min-height:0;display:block;padding:0}
+  .ow-stage{background:repeating-radial-gradient(ellipse 70% 50% at 50% 50%, #000 0 10px, #fff 10px 19px);padding:46px 20px 40px;display:grid;place-items:center}
+  .ow-stage h1{font-family:var(--serif);font-weight:400;color:#000;background:#fff;font-size:clamp(56px,16vw,104px);line-height:.85;margin:0;padding:.05em .12em 0}
+  .ow-in{padding:24px 40px 6px}
+  .ow-in h2{font-size:20px;margin:0 0 14px}
+  .ow-in p{font-size:15px;line-height:1.35;margin:0 0 10px}
+  .ow-in a,.ow-ih a{color:#000;font-weight:bold}
+  .ow-ih{font-size:15px;margin:0 0 8px;color:#000;text-transform:none;letter-spacing:0;text-align:left}
+  .ow .stack{display:block;padding:10px 0 20px}
+  .ow .ow-e{margin:0 0 34px}
+  .ow .ow-e .blob{display:inline-block;box-sizing:border-box;width:300px;margin:0;color:#fff;text-align:center;font-size:14px;letter-spacing:.03em;line-height:1.35;text-transform:uppercase}
+  .ow .ow-e:nth-child(1){margin-left:6%}.ow .ow-e:nth-child(2){margin-left:40%}.ow .ow-e:nth-child(3){margin-left:14%}
+  .ow .ow-e:nth-child(4){margin-left:30%}.ow .ow-e:nth-child(5){margin-left:4%}
+  .ow-tb{width:calc(100% - 80px);margin:6px 40px 26px;border:2px solid #d6d6d6;border-collapse:separate;border-spacing:3px;font-size:13px}
+  .ow-tb th{background:#9b9b9b;color:#fff;text-align:left;font-weight:normal;padding:5px 8px}
+  .ow-tb td{background:#eee;padding:7px 8px;vertical-align:top}
+  .ow-bar{display:block;background:#000;color:#fff!important;text-align:center;text-decoration:none!important;font-size:15px;padding:16px 20px;margin:30px 0}
+  .ow-bar:hover{background:#3300ff}
+  .ow-end{text-align:center;padding:30px 40px 34px}
+  .ow-end h2{font-size:24px;margin:0 0 12px}
+  @media(max-width:600px){.ow-in{padding:20px 16px 4px}.ow-tb{width:calc(100% - 32px);margin:6px 16px 24px}.ow .ow-e{margin-left:4%!important}}
 </style>
 </head>
 <body data-root="" data-page="masthead">
-<main>
-  <section class="back">
-    <div class="stack">
-      <h1>MAGGIE</h1>
-      <div class="blob"><p>MAGGIE</p><p>ISSUE #1</p></div>
-      <div class="blob"><p class="h">MASTHEAD</p><p>DESIGN: DEFNE AYAZ</p><p>EDITOR: NOAH GROSSMAN</p></div>
-      <div class="blob"><p class="h">↓TYPEFACES↓</p><p>EB TRAINER GROTESK</p><p>BOOGY BRUT</p><p>TIMES NEW ROMAN</p></div>
-      <div class="blob"><p class="h">↓THANK YOU↓</p><p>CENTER FOR BOOK ARTS</p><p>GAGOSIAN GALLERY</p><p>PETER AHLBERG</p><p>SPOTIFY</p><p>JEFF KOONS</p><p>KATIE SILVER</p><p>CHIKA KIM</p><p>NEW ORLEANS</p><p>GMAIL</p></div>
-      <div class="blob"><p>PRINTED AT RISO STUDIO ARTS</p><p>LOS ANGELES</p><p>34.0522° N, 118.2437° W</p></div>
-    </div>
-  </section>
+<main class="ow">
+  <div class="ow-stage"><h1>MAGGIE</h1></div>
+  <div class="ow-in"><h2>MAGGIE: Masthead, Issue #1</h2>
+  <p>Design: Defne Ayaz · Editor: Noah Grossman · Printed at Riso Studio Arts, Los Angeles</p></div>
+  <section class="back"><div class="stack"><div class="ow-e"><p class="ow-ih"><b>MAGGIE</b>: Issue #1 No. 0001</p><div class="blob"><p>MAGGIE</p><p>ISSUE #1</p></div></div><div class="ow-e"><p class="ow-ih"><b>MAGGIE</b>: Masthead No. 0002</p><div class="blob"><p class="h">MASTHEAD</p><p>DESIGN: DEFNE AYAZ</p><p>EDITOR: NOAH GROSSMAN</p></div></div><div class="ow-e"><p class="ow-ih"><b>MAGGIE</b>: Typefaces No. 0003</p><div class="blob"><p class="h">↓TYPEFACES↓</p><p>EB TRAINER GROTESK</p><p>BOOGY BRUT</p><p>TIMES NEW ROMAN</p></div></div><div class="ow-e"><p class="ow-ih"><b>MAGGIE</b>: Thank you No. 0004</p><div class="blob"><p class="h">↓THANK YOU↓</p><p>CENTER FOR BOOK ARTS</p><p>GAGOSIAN GALLERY</p><p>PETER AHLBERG</p><p>SPOTIFY</p><p>JEFF KOONS</p><p>KATIE SILVER</p><p>CHIKA KIM</p><p>NEW ORLEANS</p><p>GMAIL</p></div></div><div class="ow-e"><p class="ow-ih"><b>MAGGIE</b>: Printed at No. 0005</p><div class="blob"><p>PRINTED AT RISO STUDIO ARTS</p><p>LOS ANGELES</p><p>34.0522° N, 118.2437° W</p></div></div></div></section>
+  <table class="ow-tb"><tr><th>Role:</th><th>Name:</th></tr>
+  <tr><td>Design</td><td>Defne Ayaz</td></tr><tr><td>Editor</td><td>Noah Grossman</td></tr>
+  <tr><td>Typefaces</td><td>EB Trainer Grotesk, Boogy Brut, Times New Roman</td></tr>
+  <tr><td>Printed at</td><td>Riso Studio Arts, Los Angeles</td></tr></table>
+  <a class="ow-bar" href="shop.html">CLICK HERE TO GET A COPY: MAGGIE ISSUE 1</a>
+  <div class="ow-end"><h2>You just scrolled through <span id="ow-px">0</span> pixels...</h2></div>
 </main>
+<script>{const px=document.getElementById('ow-px');const f=()=>{px.textContent=Math.round(scrollY+innerHeight).toLocaleString('en-US')};addEventListener('scroll',f,{passive:true});f();}</script>
 
 <script src="js/main.js"></script>
 <script src="js/player.js"></script>

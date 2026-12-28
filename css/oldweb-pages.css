@@ -1,0 +1,27 @@
+/* the non-editorial pages share the old-web frame: gray page, the nav in a gray box, one 600px white column, gray section bars, black click-here bars */
+body[data-page="about"],body[data-page="stockists"],body[data-page="privacy"],body[data-page="terms"],body[data-page="thank-you"],body[data-page="music"]{background:#e8e8e8!important}
+body[data-page="about"] .nav-slot>.nav,body[data-page="about"]>.nav,body[data-page="stockists"]>.nav,body[data-page="privacy"]>.nav,body[data-page="terms"]>.nav,body[data-page="thank-you"]>.nav,body[data-page="music"]>.nav{width:min(600px,100%)!important;max-width:none!important;margin:0 auto!important;background:#e8e8e8;box-sizing:border-box;border:1px solid #000;border-bottom:0}
+main.owp{width:min(600px,100%)!important;max-width:none!important;margin:0 auto 40px!important;background:#fff!important;border:1px solid #000!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box;padding:26px 40px 0!important;font-family:"Times New Roman",Times,serif;display:block!important;float:none!important}
+main.owp h1{margin:0 0 18px}
+main.owp .ow-ih{font-family:"Times New Roman",Times,serif;font-size:15px;margin:0 0 14px}
+main.owp .ow-ih a{color:#000;font-weight:bold}
+main.owp h2{margin:26px 0 10px;font-size:15px;font-weight:normal}
+main.owp h2>span{display:block;background:#9b9b9b;color:#fff;padding:5px 8px}
+main.owp p,main.owp li{font-size:15px;line-height:1.35}
+main.owp .ow-bar{display:block;background:#000;color:#fff!important;text-align:center;text-decoration:none!important;font-size:15px;padding:16px 20px;margin:30px -40px 0}
+main.owp .ow-bar:hover{background:#3300ff}
+main.owp .ow-end{text-align:center;padding:26px 0 30px;font-size:22px;font-weight:bold}
+@media(max-width:600px){main.owp{padding:20px 16px 0!important}main.owp .ow-bar{margin:24px -16px 0}}
+
+/* music keeps its black page: the column is black, its nav box black, the bars white */
+body[data-page="music"]{background:#000!important}
+body[data-page="music"]>.nav{background:#000!important;border-color:#fff!important}
+body[data-page="music"] main.owp{background:#000!important;border-color:#fff!important;color:#fff}
+body[data-page="music"] main.owp .ow-ih,body[data-page="music"] main.owp .ow-ih a,body[data-page="music"] main.owp .ow-end{color:#fff}
+body[data-page="music"] main.owp .tracks{padding:10px 0 40px}
+body[data-page="music"] main.owp .ow-bar{background:#fff;color:#000!important}
+body[data-page="music"] main.owp .ow-bar:hover{background:#3300ff;color:#fff!important}
+main.owp .ow-ih,main.owp .ow-ih *{font-family:"Times New Roman",Times,serif!important;font-size:15px!important}
+main.owp .ow-ih a{font-weight:bold}
+body[data-page="about"] .nav-slot{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;position:static!important}
+.about-page main.box.owp{margin-top:0!important}

@@ -8,17 +8,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/oldweb-ui.css">
+<link rel="stylesheet" href="css/oldweb-pages.css">
 <link rel="stylesheet" href="css/info.css">
 </head>
 <body class="grey-page" data-root="" data-page="thank-you">
-<main class="info">
+<main class="info owp">
   <h1 class="slash"><span class="hl hl-m">maggie/<u>thank you</u></span></h1>
+  <p class="ow-ih"><b>MAGGIE</b>: Thank you No. 0005 <a href="shop.html">[Buy]</a> <a href="index.html">[Read]</a></p>
   <h2><span>Your order is in</span></h2>
   <p>Thank you for buying MAGGIE Issue 1. Stripe has emailed you a receipt, and we'll post your copy to the address you gave at checkout.</p>
   <p>If anything is wrong with your order, write to <a href="mailto:info@meanwhilegettingmeaner.com?subject=MAGGIE%20Issue%201%20order">info@meanwhilegettingmeaner.com</a>.</p>
   <p><a href="index.html">Back to MAGGIE</a></p>
+  <a class="ow-bar" href="index.html">CLICK HERE TO GO BACK TO: MAGGIE ISSUE 1</a>
+  <div class="ow-end">You just scrolled through <span id="ow-px">0</span> pixels...</div>
 </main>
 <script src="js/main.js"></script>
 <script src="js/player.js"></script>
+<script>{const px=document.getElementById("ow-px");const f=()=>{px.textContent=Math.round(scrollY+innerHeight).toLocaleString("en-US")};addEventListener("scroll",f,{passive:true});f();}</script>
 </body>
 </html>

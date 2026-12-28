@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/oldweb-ui.css">
+<link rel="stylesheet" href="css/oldweb-pages.css">
 <style>
   body { background: #000; color: #fff; }
   .nav { background: #000; color: #fff; }
@@ -29,13 +31,17 @@
 </style>
 </head>
 <body data-root="" data-page="music">
-<main>
+<main class="owp">
   <section class="tracks" aria-labelledby="tt">
     <h1 id="tt"><span>TOP TRACKS</span><span>MAGGIE PICKS</span><span>NOVEMBER</span></h1>
+  <p class="ow-ih"><b>MAGGIE</b>: Music No. 0006 <a href="shop.html">[Buy]</a> <a href="index.html">[Read]</a></p>
     <ol data-tracklist></ol>
   </section>
+  <a class="ow-bar" href="index.html">CLICK HERE TO READ: MAGGIE ISSUE 1</a>
+  <div class="ow-end">You just scrolled through <span id="ow-px">0</span> pixels...</div>
 </main>
 <script src="js/main.js"></script>
 <script src="js/player.js"></script>
+<script>{const px=document.getElementById("ow-px");const f=()=>{px.textContent=Math.round(scrollY+innerHeight).toLocaleString("en-US")};addEventListener("scroll",f,{passive:true});f();}</script>
 </body>
 </html>

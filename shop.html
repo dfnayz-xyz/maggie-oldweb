@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/info.css">
+<link rel="stylesheet" href="css/oldweb-shop.css">
+<link rel="stylesheet" href="css/oldweb-ui.css">
 <style>
   .shop { max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(24px, 5vw, 64px); align-items: start; }
 
@@ -39,23 +41,20 @@
 </style>
 </head>
 <body data-root="" data-page="shop">
-<main class="info shop">
+<main class="info shop ow">
   <h1 class="slash"><span class="hl hl-m">maggie/<u>shop</u></span></h1>
-  <figure><img src="img/cover.jpg" alt="Cover of MAGGIE Issue 1" width="912" height="1400"></figure>
-  <div class="item">
-    <h2><span>MAGGIE Issue 1</span></h2>
-    <p>MAGGIE is a printed magazine. Issue 1 collects writing, photographs, emails, horoscopes and a conversation from March to November 2026.</p>
-    <ul class="specs">
-      <li><span>Price</span><span>$15 + shipping</span></li>
-      <li><span>Print</span><span>Risograph</span></li>
-      <li><span>Printed at</span><span>Riso Studio Arts, Los Angeles</span></li>
-      <li><span>Edition</span><span>Issue 1, 2026</span></li>
-    </ul>
-    <div class="buy-row">
-      <a class="order" href="https://buy.stripe.com/test_bJe14nbVIcmt40S2Pz2Nq00"><i aria-hidden="true">→</i>Buy, $15 + shipping</a>
+  <p class="ow-ih"><b>MAGGIE</b>: Issue 1, 2026 No. 0001 <a href="https://buy.stripe.com/test_bJe14nbVIcmt40S2Pz2Nq00">[Buy]</a> <a href="index.html">[Read]</a></p>
+  <div class="ow-row">
+    <figure><img src="img/cover.jpg" alt="Cover of MAGGIE Issue 1" width="912" height="1400"></figure>
+    <div class="item">
+      <h2><span>MAGGIE Issue 1</span></h2>
+      <p>MAGGIE is a printed magazine. Issue 1 collects writing, photographs, emails, horoscopes and a conversation from March to November 2026.</p>
     </div>
-    <p class="note">Checkout is on Stripe: you add your shipping address and pay by card there. Shipping is added at checkout. Bookstores and shops that want to stock MAGGIE can write to <a href="mailto:info@meanwhilegettingmeaner.com?subject=Stocking%20MAGGIE">info@meanwhilegettingmeaner.com</a>.</p>
   </div>
+  <table class="ow-tb"><tr><th>Price:</th><th>Print:</th><th>Printed at:</th><th>Edition:</th></tr>
+  <tr><td>$15 + shipping</td><td>Risograph</td><td>Riso Studio Arts, Los Angeles</td><td>Issue 1, 2026</td></tr></table>
+  <a class="ow-bar" href="https://buy.stripe.com/test_bJe14nbVIcmt40S2Pz2Nq00">CLICK HERE TO BUY: MAGGIE ISSUE 1, $15 + SHIPPING</a>
+  <p class="note">Checkout is on Stripe: you add your shipping address and pay by card there. Shipping is added at checkout. Bookstores and shops that want to stock MAGGIE can write to <a href="mailto:info@meanwhilegettingmeaner.com?subject=Stocking%20MAGGIE">info@meanwhilegettingmeaner.com</a>.</p>
 </main>
 <script>
   document.querySelector(".item h2").dataset.v = 1 + Math.floor(Math.random() * 10);

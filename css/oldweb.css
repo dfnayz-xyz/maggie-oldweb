@@ -37,3 +37,5 @@ body.home{background:#e8e8e8}
 .sc-tool{position:relative;z-index:5;transition:transform .3s ease}
 .sc-tool.up{transform:translateY(-110%)}
 @media (prefers-reduced-motion:reduce){.sc-tool{transition:none}}
+/* inside the shrunk issue the buttons are drawn larger so they come out the same size as everywhere else */
+#contents .more{width:312px!important;height:50px!important;font-size:23px!important;margin-top:22px!important}

@@ -1,0 +1,19 @@
+/* shop in the old-web layout: one narrow white column on gray, a numbered listing, a specs table, a black click-here bar */
+body[data-page="shop"]{background:#e8e8e8}
+body[data-page="shop"] > .nav{width:min(600px,100%);margin:0 auto;background:#e8e8e8;box-sizing:border-box;border:1px solid #000;border-bottom:0}
+main.shop.ow{width:min(600px,100%);margin:0 auto 40px;background:#fff;border:1px solid #000;box-sizing:border-box;padding:26px 40px 34px;font-family:"Times New Roman",Times,serif;max-width:none;display:block}
+.ow h1{margin:0 0 18px}
+.ow .ow-ih{font-size:15px;margin:0 0 10px}
+.ow .ow-ih b{color:#000}
+.ow .ow-ih a{font-weight:bold;color:#000}
+.ow .ow-row{display:flex;gap:18px;align-items:flex-start;background:#d6d6d6;padding:14px}
+.ow .ow-row figure{flex:none;width:200px;margin:0}
+.ow .ow-row figure img{width:100%;height:auto;display:block}
+.ow .ow-row p{margin:0 0 10px;font-size:15px;line-height:1.35}
+.ow .ow-tb{width:100%;margin:22px 0;border:2px solid #d6d6d6;border-collapse:separate;border-spacing:3px;font-size:13px}
+.ow .ow-tb th{background:#9b9b9b;color:#fff;text-align:left;font-weight:normal;padding:5px 8px}
+.ow .ow-tb td{background:#eee;padding:7px 8px}
+.ow .ow-bar{display:block;background:#000;color:#fff!important;text-align:center;text-decoration:none!important;font-size:15px;padding:16px 20px;margin:24px -40px}
+.ow .ow-bar:hover{background:#3300ff}
+.ow .note{font-size:14px;line-height:1.35}
+@media(max-width:600px){main.shop.ow{padding:20px 16px}.ow .ow-row{flex-direction:column}.ow .ow-row figure{width:100%}.ow .ow-bar{margin:24px -16px}}

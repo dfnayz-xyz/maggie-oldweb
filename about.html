@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — MAGGIE</title>
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/oldweb-ui.css">
+<link rel="stylesheet" href="css/oldweb-pages.css">
 <link rel="stylesheet" href="css/about.css">
 </head>
 <body class="about-page" data-root="" data-page="about">
@@ -12,9 +14,10 @@
 
 <!-- collage of the issue, with the menu laid over it -->
 
-<main class="box">
+<main class="box owp">
   <section class="intro">
     <h1 class="tag slash"><span class="hl hl-m">maggie/<u>about</u></span></h1>
+  <p class="ow-ih"><b>MAGGIE</b>: About No. 0001 <a href="shop.html">[Buy]</a> <a href="index.html">[Read]</a></p>
     <p><span class="hl hl-g"><b>MAGGIE</b> is a printed magazine. It is a zeitgeist publication that works like a hate club for a nonexistent person; the person signifies what is rotting about scenes. Issues collect writing, photographs, emails, screenshots, horoscopes, conversations and reviews. <a class="see-more" href="#submit">See more here.</a></span></p>
     <p>Each feature has its own layout in print, and keeps it here.</p>
   </section>
@@ -82,9 +85,12 @@
     <p>You keep the rights to your work. We ask to print it in MAGGIE and show it on this site. Everything we receive gets a reply from a person, even if it isn't a yes this time.</p>
     <p><a class="enter sub-btn" href="mailto:info@meanwhilegettingmeaner.com?subject=MAGGIE%20Issue%202%20submission&body=Name%20(or%20the%20name%20you%20want%20printed)%3A%0ACategory%3A%0ATitle%3A%0AA%20line%20about%20it%3A%0A%0AAttach%20your%20work%20or%20paste%20it%20below.%0A">Submit to Issue 2 →</a></p>
   </section>
+  <a class="ow-bar" href="shop.html">CLICK HERE TO GET A COPY: MAGGIE ISSUE 1, RISOGRAPH</a>
+  <div class="ow-end">You just scrolled through <span id="ow-px">0</span> pixels...</div>
 </main>
 
 <script src="js/main.js"></script>
 <script src="js/player.js"></script>
+<script>{const px=document.getElementById("ow-px");const f=()=>{px.textContent=Math.round(scrollY+innerHeight).toLocaleString("en-US")};addEventListener("scroll",f,{passive:true});f();}</script>
 </body>
 </html>

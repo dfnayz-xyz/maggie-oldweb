@@ -1,0 +1,16 @@
+/* old-web buttons and windows: plain black / gray boxes in the serif, no gloss */
+.nl-pop .nlp-win{border:1px solid #9b9b9b!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+.nl-pop .nlp-bar{background:#9b9b9b!important;color:#fff!important;border:0!important;border-radius:0!important;font:13px/26px "Times New Roman",Times,serif!important;height:auto!important;text-align:left!important;padding:0 10px!important}
+.nl-pop .nlp-bar *{color:#fff!important;font:inherit!important;background:none!important;text-shadow:none!important}
+.nl-pop input,.site-foot .foot-form input{border:1px solid #9b9b9b!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;font:15px "Times New Roman",Times,serif!important;outline:none}
+.nl-pop .aq,.site-foot .foot-form button,.ow-btn{all:unset;box-sizing:border-box;display:inline-block;cursor:pointer;background:#000!important;color:#fff!important;font:15px/1 "Times New Roman",Times,serif!important;padding:9px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;background-image:none!important}
+.nl-pop .aq::before,.nl-pop .aq::after,.site-foot .foot-form button::before,.site-foot .foot-form button::after{content:none!important;display:none!important}
+.site-foot .foot-form button *,.nl-pop .aq *{all:unset;color:#fff!important;font:inherit!important}
+.nl-pop .aq-gray{background:#9b9b9b!important}
+.nl-pop .aq:hover,.site-foot .foot-form button:hover{background:#3300ff!important}
+.nl-pop .aq:focus-visible,.site-foot .foot-form button:focus-visible{outline:2px solid #3300ff;outline-offset:2px}
+/* every rounded link-button is one size, plain white with a thin black edge in the serif; the Shop button keeps its own look */
+a.more,.more,a.sub-btn,.info .draft{all:unset;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;width:200px!important;height:32px!important;padding:0 12px!important;margin:14px 0 0!important;border:1px solid #000!important;border-radius:999px!important;background:#fff!important;color:#000!important;font:15px/1 "Times New Roman",Times,serif!important;text-decoration:none!important;box-shadow:none!important;text-shadow:none!important;cursor:pointer;white-space:nowrap;letter-spacing:0!important;text-transform:none!important}
+.more::before,.more::after,.sub-btn::before,.sub-btn::after{content:none!important;display:none!important}
+.more:hover,a.sub-btn:hover{background:#000!important;color:#fff!important}
+.more:focus-visible{outline:2px solid #3300ff;outline-offset:2px}

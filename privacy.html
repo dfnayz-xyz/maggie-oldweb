@@ -8,11 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/oldweb-ui.css">
+<link rel="stylesheet" href="css/oldweb-pages.css">
 <link rel="stylesheet" href="css/info.css">
 </head>
 <body class="grey-page" data-root="" data-page="privacy">
-<main class="info">
+<main class="info owp">
   <h1 class="slash"><span class="hl hl-m">maggie/<u>privacy</u></span></h1>
+  <p class="ow-ih"><b>MAGGIE</b>: Privacy No. 0003 <a href="shop.html">[Buy]</a> <a href="index.html">[Read]</a></p>
   <p class="draft">Draft — to be edited</p>
 
   <p>MAGGIE is a printed magazine and this is its website. This page explains what the site keeps about you, which is very little.</p>
@@ -40,8 +43,11 @@
 
   <h2><span>Contact</span></h2>
   <p>Questions about your information: <a href="mailto:info@meanwhilegettingmeaner.com">info@meanwhilegettingmeaner.com</a>.</p>
+  <a class="ow-bar" href="index.html">CLICK HERE TO READ: MAGGIE ISSUE 1</a>
+  <div class="ow-end">You just scrolled through <span id="ow-px">0</span> pixels...</div>
 </main>
 <script src="js/main.js"></script>
 <script src="js/player.js"></script>
+<script>{const px=document.getElementById("ow-px");const f=()=>{px.textContent=Math.round(scrollY+innerHeight).toLocaleString("en-US")};addEventListener("scroll",f,{passive:true});f();}</script>
 </body>
 </html>
