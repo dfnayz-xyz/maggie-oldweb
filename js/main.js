@@ -17,7 +17,7 @@ const FEATURES = [
 const CATS = [
   ["review", "Reviews"], ["journal", "Journal"], ["photos", "Photos"],
   ["conversation", "Conversations"], ["music", "Music"], ["essay", "Essays"],
-  ["horoscopes", "Horoscopes"],
+  ["horoscopes", "Zodiac"],
 ];
 
 (function () {

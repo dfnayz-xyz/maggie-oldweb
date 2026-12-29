@@ -33,3 +33,4 @@ a.more,.more,a.sub-btn,.info .draft{all:unset;box-sizing:border-box;display:inli
 .size-ctl i,.sc-sz i{width:24px!important;height:24px!important;right:4px!important}
 .nav.nav-in .nav-logo,.nav.nav-in .clock{color:#000!important}
 .nav.nav-in{background:transparent!important;border:0!important;padding:0!important}
+@media(min-width:641px){.nav .nav-row.cats{flex-wrap:nowrap!important;column-gap:12px!important;white-space:nowrap}}
